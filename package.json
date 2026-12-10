@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "A local-first, embedding-free knowledge graph and document search engine.",
   "type": "module",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "bin": {
     "lexigraph": "./dist/cli.js",
     "lexigraph-mcp": "./dist/mcp.js"

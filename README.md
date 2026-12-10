@@ -108,4 +108,4 @@ Early MVP. APIs may change before 1.0.
 
 ## License
 
-Apache-2.0
+MIT
