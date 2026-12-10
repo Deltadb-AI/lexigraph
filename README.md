@@ -1,6 +1,6 @@
 # Lexigraph
 
-Local-first, embedding-free document search and knowledge graph.
+Lightweight, local-first, embedding-free document search and knowledge graph.
 
 Lexigraph is a small Node.js engine for teams that want precise, auditable document retrieval without running a vector database. It combines:
 
@@ -9,6 +9,16 @@ Lexigraph is a small Node.js engine for teams that want precise, auditable docum
 - Optional knowledge graph extraction through an OpenAI-compatible LLM
 - Optional graph expansion during search
 - Local or S3-compatible object storage
+
+## Why lightweight
+
+- One SQLite file for documents, chunks, FTS index and graph
+- No embedding model, vector database or tokenizer service
+- No external service required for lexical search
+- LLM is optional and only used for graph extraction or query expansion
+- Small Node.js codebase with CLI, HTTP API, SDK and MCP sharing one core
+
+"Fast" here means no embedding inference and no network round-trip for search. It is not a claim about a specific benchmark; add real benchmarks before making performance comparisons.
 
 ## Requirements
 

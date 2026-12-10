@@ -1,7 +1,7 @@
 {
   "name": "lexigraph",
   "version": "0.1.0",
-  "description": "A local-first, embedding-free knowledge graph and document search engine.",
+  "description": "A lightweight, local-first, embedding-free document search and knowledge graph engine.",
   "type": "module",
   "license": "MIT",
   "bin": {
