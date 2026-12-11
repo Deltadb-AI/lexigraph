@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="Lexigraph" width="420">
+</p>
+
 # Lexigraph
 
 Lightweight, local-first, embedding-free document search and knowledge graph.
