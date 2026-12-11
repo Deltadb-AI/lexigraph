@@ -2,6 +2,12 @@
   <img src="assets/cover.png" alt="Lexigraph" width="420">
 </p>
 
+<p align="center">
+  <a href="https://github.com/Deltadb-AI/lexigraph/actions/workflows/ci.yml"><img src="https://github.com/Deltadb-AI/lexigraph/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/lexigraph"><img src="https://img.shields.io/npm/v/lexigraph.svg" alt="npm"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+</p>
+
 # Lexigraph
 
 Lightweight, local-first, embedding-free document search and knowledge graph.
@@ -26,9 +32,27 @@ Lexigraph is a small Node.js engine for teams that want precise, auditable docum
 
 ## Requirements
 
-- Node.js 22.5+ (uses built-in `node:sqlite` with FTS5)
+- Node.js 24+ (uses built-in `node:sqlite` with FTS5)
+- npm 10+ or pnpm 10+
 
-## Quick start
+## Install
+
+```bash
+npm install -g lexigraph
+lexigraph init
+lexigraph add ./docs
+lexigraph search "违约责任"
+```
+
+Or run without installing:
+
+```bash
+npx -y lexigraph init
+npx -y lexigraph add ./docs
+npx -y lexigraph search "违约责任"
+```
+
+## Local development
 
 ```bash
 pnpm install
@@ -42,7 +66,7 @@ node dist/cli.js search "违约责任" --graph-depth 1
 Run the HTTP API:
 
 ```bash
-node dist/cli.js serve --port 8787
+lexigraph serve --port 8787
 curl http://127.0.0.1:8787/v1/search \
   -H 'content-type: application/json' \
   -d '{"query":"S3 object storage","limit":5}'
@@ -62,6 +86,10 @@ Copy `.env.example` to `.env`.
 Without an LLM key, Lexigraph still works as a full-text document search engine.
 
 ## SDK
+
+```bash
+npm install lexigraph
+```
 
 ```ts
 import { createLexigraph } from "lexigraph";
@@ -86,7 +114,7 @@ For Claude, Cursor, or any MCP-compatible agent:
   "mcpServers": {
     "lexigraph": {
       "command": "npx",
-      "args": ["-y", "lexigraph-mcp"],
+      "args": ["-y", "--package", "lexigraph", "lexigraph-mcp"],
       "env": {
         "LEXIGRAPH_DATA_DIR": "/absolute/path/to/lexigraph-data"
       }

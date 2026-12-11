@@ -9,7 +9,8 @@ export function openDatabase(dbPath: string): LexigraphDb {
   const db = new DatabaseSync(dbPath);
   db.exec('PRAGMA journal_mode = WAL');
   db.exec('PRAGMA foreign_keys = ON');
-  db.exec(`
+  try {
+    db.exec(`
     CREATE TABLE IF NOT EXISTS documents (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
@@ -68,7 +69,14 @@ export function openDatabase(dbPath: string): LexigraphDb {
       entity_id INTEGER NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
       PRIMARY KEY(chunk_id, entity_id)
     );
-  `);
+    `);
+  } catch (error) {
+    db.close();
+    if (String(error).includes('fts5')) {
+      throw new Error('SQLite FTS5 is not available in this Node.js build. Use Node.js 24 or newer.');
+    }
+    throw error;
+  }
   return db;
 }
 
